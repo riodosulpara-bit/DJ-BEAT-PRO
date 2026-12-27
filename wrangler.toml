@@ -1,0 +1,11 @@
+name = "dj-beat-pro-cloud"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[r2_buckets]]
+binding = "AUDIO_BUCKET"
+bucket_name = "dj-beat-pro-audio"
+
+[vars]
+# Troque pela origem HTTPS do seu DJ BEAT PRO. Use * somente em testes.
+APP_ORIGIN = "https://www.seudominio.com"

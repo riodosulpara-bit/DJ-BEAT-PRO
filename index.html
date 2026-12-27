@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080b16">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>DJ BEAT PRO — Professional Mix Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-blue"></div><div class="ambient ambient-pink"></div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">♫</span><div><strong>DJ BEAT <b>PRO</b></strong><small>PROFESSIONAL MIX STUDIO</small></div></div>
+    <div class="top-status"><span class="live-dot"></span> SISTEMA PRONTO <span class="separator">|</span> <span id="clock">00:00:00</span></div>
+    <div class="top-actions"><button class="top-btn start-library-btn" id="startLibraryBtn" type="button">▶ INICIAR • CARREGAR PASTA</button><button class="top-btn" id="helpBtn">AJUDA</button></div>
+  </header>
+
+  <main class="studio">
+    <section class="visualizer">
+      <div class="visualizer-label"><span>MASTER VISUALIZER</span><span>● STEREO</span></div>
+      <canvas id="masterWave" width="1200" height="150"></canvas>
+      <div id="ledTextDisplay" class="led-text-display" aria-live="polite">
+        <div class="led-effects" aria-hidden="true"></div><strong id="ledTextOutput"></strong>
+      </div>
+    </section>
+    <section class="led-control panel">
+      <div class="panel-head">
+        <div><span class="eyebrow">MASTER DISPLAY</span><h2>Painel eletrônico de texto</h2></div>
+        <button class="outline-btn" id="ledTextToggle" type="button">ABRIR PAINEL</button>
+      </div>
+      <div class="led-control-body" id="ledTextControls" hidden>
+        <input id="ledTextInput" type="text" maxlength="90" placeholder="Digite seu texto para o telão..." aria-label="Texto do painel eletrônico">
+        <select id="ledEffectSelect" aria-label="Animação do painel">
+          <option value="fire">🔥 Fogo</option><option value="show">✨ Show de luzes</option>
+          <option value="fireworks">🎆 Fogos de artifício</option><option value="laser">〰️ Laser</option>
+          <option value="strobe">⚡ Strobo</option><option value="equalizer">🎚️ Equalizador</option>
+          <option value="matrix">🟢 Matrix</option><option value="spotlight">🔦 Refletores</option>
+        </select>
+        <select id="ledTextAnimation" aria-label="Como o texto aparece">
+          <option value="fade">Texto: aparecer suave</option><option value="marquee">Texto: letreiro rolante</option>
+          <option value="slide">Texto: entrar de lado</option><option value="zoom">Texto: zoom</option>
+          <option value="bounce">Texto: saltar</option><option value="blink">Texto: piscar</option>
+          <option value="wave">Texto: pulsar</option><option value="type">Texto: máquina de escrever</option>
+        </select>
+        <select id="ledBgSelect" aria-label="Fundo do painel">
+          <option value="dark">Preto eletrônico</option><option value="stage">Palco</option>
+          <option value="night">Noite estrelada</option><option value="neon">Neon</option>
+          <option value="club">Balada colorida</option><option value="gold">Dourado VIP</option>
+        </select>
+        <input id="ledTextColor" type="color" value="#ffffff" aria-label="Cor do texto">
+        <button class="top-btn" id="ledTextShow" type="button">EXIBIR TEXTO</button>
+        <button class="top-btn" id="ledTextHide" type="button">OCULTAR TEXTO</button>
+      </div>
+    </section>
+
+    <section class="decks">
+      <article class="deck deck-a" data-deck="a">
+        <div class="deck-head">
+          <div class="track-meta"><div class="cover cover-a">A</div><div><span class="track-tag">TRACK A</span><h2 id="titleA">Nenhuma música carregada</h2><small id="timeA">00:00 / 00:00</small></div></div>
+          <span class="deck-pill">DECK 01</span>
+        </div>
+        <div class="wave-box"><canvas id="waveA" width="700" height="85"></canvas><div class="wave-line"></div></div>
+        <div class="turntable-wrap">
+          <div class="platter" id="platterA"><div class="grooves"></div><div class="label-disc">♫<small>BEAT PRO</small></div></div>
+          <div class="deck-controls">
+            <button class="round play" data-action="play" data-deck="a" title="Reproduzir / pausar">▶</button>
+            <button class="round cue" data-action="cue" data-deck="a" title="Voltar ao início">↶</button>
+            <button class="round stop" data-action="stop" data-deck="a" title="Parar">■</button>
+          </div>
+          <div class="pitch-control"><label> PITCH <b id="pitchValA">0%</b></label><input type="range" min="-12" max="12" value="0" step=".1" id="pitchA"></div>
+        </div>
+        <div class="deck-bottom">
+          <div class="transport"><button data-action="back" data-deck="a">|◀</button><button data-action="forward" data-deck="a">▶|</button><button data-action="loop" data-deck="a">LOOP</button></div>
+          <div class="deck-volume"><label>VOLUME</label><input id="volumeA" type="range" min="0" max="100" value="85"></div>
+          <label class="auto-dj-toggle"><input id="autoA" type="checkbox"><span>AUTO DJ</span></label><button class="rgb-toggle active" id="rgbA" type="button" aria-pressed="true">🌈 RGB BEAT</button>
+          <label class="load-btn">＋ ADICIONAR MÚSICAS<input id="filesA" type="file" accept="audio/*" multiple hidden></label>
+        </div>
+      </article>
+
+      <section class="mixer">
+        <div class="mixer-title"><span>MASTER MIXER</span><i>●</i></div>
+        <div class="master-knobs">
+          <div class="knob-group"><div class="knob" id="masterKnob"><span></span></div><small>MASTER</small></div>
+          <div class="master-meter"><div class="meter"><i id="meterL"></i></div><div class="meter"><i id="meterR"></i></div><small>LEVEL</small></div>
+        </div>
+        <div class="channel">
+          <h3>CHANNEL A <em>BLUE</em></h3>
+          <div class="eq-row"><label>HIGH</label><input id="highA" type="range" min="-12" max="12" value="0"><b id="highValA">0</b></div>
+          <div class="eq-row"><label>MID</label><input id="midA" type="range" min="-12" max="12" value="0"><b id="midValA">0</b></div>
+          <div class="eq-row"><label>LOW</label><input id="lowA" type="range" min="-12" max="12" value="0"><b id="lowValA">0</b></div>
+        </div>
+        <div class="channel">
+          <h3>CHANNEL B <em>PINK</em></h3>
+          <div class="eq-row"><label>HIGH</label><input id="highB" type="range" min="-12" max="12" value="0"><b id="highValB">0</b></div>
+          <div class="eq-row"><label>MID</label><input id="midB" type="range" min="-12" max="12" value="0"><b id="midValB">0</b></div>
+          <div class="eq-row"><label>LOW</label><input id="lowB" type="range" min="-12" max="12" value="0"><b id="lowValB">0</b></div>
+        </div>
+        <div class="cross-area"><div class="cross-label"><span>A</span><b>CROSSFADER</b><span>B</span></div><input id="crossfader" type="range" min="0" max="100" value="50"><div class="cross-hints"><span>DECK A</span><span>DECK B</span></div></div>
+        <div class="master-actions"><button id="syncBtn">⇄ SYNC</button><button id="masterMute">◖ MUTE</button></div>
+      </section>
+
+      <article class="deck deck-b" data-deck="b">
+        <div class="deck-head">
+          <div class="track-meta"><div class="cover cover-b">B</div><div><span class="track-tag">TRACK B</span><h2 id="titleB">Nenhuma música carregada</h2><small id="timeB">00:00 / 00:00</small></div></div>
+          <span class="deck-pill">DECK 02</span>
+        </div>
+        <div class="wave-box"><canvas id="waveB" width="700" height="85"></canvas><div class="wave-line"></div></div>
+        <div class="turntable-wrap">
+          <div class="platter" id="platterB"><div class="grooves"></div><div class="label-disc">♫<small>BEAT PRO</small></div></div>
+          <div class="deck-controls">
+            <button class="round play" data-action="play" data-deck="b" title="Reproduzir / pausar">▶</button>
+            <button class="round cue" data-action="cue" data-deck="b" title="Voltar ao início">↶</button>
+            <button class="round stop" data-action="stop" data-deck="b" title="Parar">■</button>
+          </div>
+          <div class="pitch-control"><label> PITCH <b id="pitchValB">0%</b></label><input type="range" min="-12" max="12" value="0" step=".1" id="pitchB"></div>
+        </div>
+        <div class="deck-bottom">
+          <div class="transport"><button data-action="back" data-deck="b">|◀</button><button data-action="forward" data-deck="b">▶|</button><button data-action="loop" data-deck="b">LOOP</button></div>
+          <div class="deck-volume"><label>VOLUME</label><input id="volumeB" type="range" min="0" max="100" value="85"></div>
+          <label class="auto-dj-toggle"><input id="autoB" type="checkbox"><span>AUTO DJ</span></label><button class="rgb-toggle active" id="rgbB" type="button" aria-pressed="true">🌈 RGB BEAT</button>
+          <label class="load-btn">＋ ADICIONAR MÚSICAS<input id="filesB" type="file" accept="audio/*" multiple hidden></label>
+        </div>
+      </article>
+    </section>
+
+
+    <section class="library-grid">
+      <div class="library panel">
+        <div class="panel-head"><div><span class="eyebrow">SUA COLEÇÃO</span><h2>Biblioteca de músicas</h2></div><label class="outline-btn">＋ IMPORTAR PASTA<input id="musicFolder" type="file" accept="audio/*" webkitdirectory directory multiple hidden></label></div>
+        <div class="library-tabs"><button class="tab active" data-tab="music">♫ MÚSICAS <span id="musicCount">0</span></button><button class="tab" data-tab="cues">✦ VINHETAS <span id="cueCount">0</span></button></div>
+        <div class="track-list" id="musicList"><div class="empty">Arraste arquivos de áudio ou importe uma pasta para começar.</div></div>
+      </div>
+      <div class="cues panel">
+        <div class="panel-head"><div><span class="eyebrow">SAMPLES & IDENTIDADE</span><h2>Vinhetas e efeitos</h2></div><label class="outline-btn pink-btn">＋ IMPORTAR PASTA<input id="cueFolder" type="file" accept="audio/*" webkitdirectory directory multiple hidden></label></div>
+        <div class="cue-grid" id="cueGrid"><div class="empty">Adicione vinhetas, drops e efeitos sonoros.</div></div>
+        <div class="cue-number-wrap">
+          <div class="cue-number-title">DISPARO RÁPIDO • TECLAS 1 A 9</div>
+          <div class="cue-number-pad" id="cueNumberPad"></div>
+          <div class="cue-note">Clique no número desejado para abrir os arquivos do seu PC e escolher a vinheta. Depois pressione 1–9 para disparar; as letras ficam livres para os decks.</div>
+        </div>
+        <div class="cue-note">Os arquivos permanecem no seu computador.</div>
+      </div>
+    </section>
+
+
+    <section class="panel cloud-panel" id="cloudLibraryPanel">
+      <div class="panel-head"><div><span class="eyebrow">CLOUD LIBRARY • CLOUDFLARE R2</span><h2>Biblioteca compartilhada</h2><p class="cloud-intro">Consulte e reproduza faixas publicadas na nuvem. A biblioteca é pública; o gerenciamento exige credencial administrativa.</p></div><button class="outline-btn" id="cloudRefresh" type="button">↻ ATUALIZAR</button></div>
+      <div class="cloud-toolbar"><label class="cloud-field">ENDEREÇO DA API<input id="cloudApiBase" type="url" placeholder="https://api.seudominio.com" autocomplete="url"></label><button class="top-btn" id="cloudSaveApi" type="button">SALVAR API</button><span class="cloud-status" id="cloudStatus" role="status">API não configurada</span></div>
+      <div class="cloud-admin">
+        <div class="cloud-admin-head"><b>PAINEL ADMINISTRATIVO</b><span>Uploads e exclusões protegidos</span></div>
+        <div class="cloud-admin-controls"><label class="cloud-field">TOKEN ADMINISTRATIVO<input id="cloudAdminToken" type="password" placeholder="Cole o token configurado no Worker" autocomplete="off"></label><button class="outline-btn" id="cloudAdminSession" type="button">ATIVAR SESSÃO</button><label class="outline-btn cloud-upload">＋ ENVIAR MÚSICAS<input id="cloudUploadFiles" type="file" accept="audio/*" multiple hidden disabled></label><label class="outline-btn cloud-upload folder-upload">＋ ENVIAR PASTA<input id="cloudUploadFolder" type="file" accept="audio/*" webkitdirectory directory multiple hidden disabled></label></div>
+        <div class="cloud-progress" id="cloudProgress" hidden></div>
+      </div>
+      <div class="cloud-browser-head"><b>PASTAS E MÚSICAS NA NUVEM</b><span id="cloudFolderPath">Todas as pastas</span></div><div class="cloud-folder-grid" id="cloudFolderGrid"></div><div class="track-list cloud-track-list" id="cloudTrackList"><div class="empty">Configure o endereço da API para carregar a biblioteca compartilhada.</div></div>
+    </section>
+
+    <section class="panel keyboard-panel">
+      <div class="panel-head">
+        <div><span class="eyebrow">PERFORMANCE</span><h2>Atalhos do teclado</h2></div>
+        <button class="outline-btn" id="keyboardToggle" type="button">CONFIGURAR TECLAS</button>
+      </div>
+      <div class="keyboard-body" id="keyboardBody" hidden>
+        <p class="keyboard-hint">Clique em cada campo e pressione a tecla que deseja usar. A BARRA DE ESPAÇO fica reservada para iniciar/pausar o deck ativo.</p>
+        <div class="keyboard-grid" id="keyboardGrid"></div>
+        <button class="top-btn" id="keyboardReset" type="button">RESTAURAR PADRÃO</button>
+      </div>
+    </section>
+    <footer>
+      <span>DJ BEAT PRO <b>●</b> PROFESSIONAL MIX STUDIO</span>
+      <span>ÁUDIO LOCAL • SEUS ARQUIVOS NÃO SÃO ENVIADOS</span>
+      <div class="developer-credit"><span>DESENVOLVIDO POR</span><img src="logo-vagner.webp" alt="Vagner Informática"></div>
+    </footer>
+  </main>
+
+  <input id="startupFolder" type="file" accept="audio/*" webkitdirectory directory multiple hidden><audio id="audioA" preload="metadata"></audio><audio id="audioB" preload="metadata"></audio>
+  <div class="toast" id="toast"></div>
+  <dialog id="helpDialog"><button class="dialog-close" id="closeHelp">✕</button><h2>Como usar o DJ BEAT PRO</h2><p>1. Importe pastas de músicas ou selecione arquivos para cada deck.</p><p>2. Clique em uma faixa da biblioteca para carregá-la no Deck A ou B.</p><p>3. Use os controles dos decks e o crossfader para fazer a mixagem.</p><p>4. Importe uma pasta de vinhetas para disparar efeitos rapidamente.</p><p><b>Observação:</b> os arquivos são lidos localmente no navegador. Mantenha esta aba aberta durante a sessão.</p></dialog>
+  <script src="app.js"></script>
+  <script src="cloud.js"></script>
+</body>
+</html>

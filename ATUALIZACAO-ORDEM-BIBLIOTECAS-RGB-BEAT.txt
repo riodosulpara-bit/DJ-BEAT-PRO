@@ -1,0 +1,9 @@
+DJ BEAT PRO — AJUSTE DE ORDEM E RESPOSTA RGB
+
+ORDEM: os painéis Biblioteca de músicas e Vinhetas e efeitos foram movidos para imediatamente abaixo dos decks. A Biblioteca compartilhada Cloudflare R2 fica depois deles.
+Assim a coleção local e as vinhetas aparecem antes do painel de nuvem, conforme solicitado.
+
+RGB: análise de áudio com FFT 2048 e suavização menor, priorização da banda grave, detecção mais sensível de transientes e flashes/halos mais fortes sincronizados à batida.
+Cada deck continua analisando sua própria música de forma independente.
+
+Atualize os arquivos do aplicativo. O Worker e o bucket R2 não precisam ser alterados para esta reorganização.
