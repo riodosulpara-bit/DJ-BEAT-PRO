@@ -1,0 +1,27 @@
+DJ BEAT PRO — RECURSOS ADICIONADOS
+
+Decks A e B:
+- Hot Cues 1, 2 e 3: primeiro clique marca o ponto; próximos cliques retornam ao ponto.
+- BPM e tom editáveis manualmente (não são detectados automaticamente nesta versão).
+- Keylock usando preservação de tom suportada pelo navegador.
+- Ganho individual do canal.
+- Efeitos de áudio: eco, reverb por convolução e flanger.
+- Sampler por deck usando os arquivos importados como vinhetas.
+- Loop com IN/OUT e tamanhos de 1, 2, 4, 8 ou 16 tempos.
+- Filtro passa-baixa / passa-alta.
+- Solo/PFL: isola o deck na saída principal. Pré-escuta real em fones requer uma segunda saída de áudio/interface compatível.
+- Scratch por arraste do prato; pausa e retoma a faixa durante o gesto.
+- Clique na forma de onda para buscar posição na faixa.
+
+Mixer e áreas:
+- Volume master, crossfader, equalizador, mute e sincronização.
+- Abas Mixer, Vídeo e Scratch.
+- Prévia de vídeo local.
+- Navegador com busca, filtro de pastas e playlists salvas no navegador.
+- Gravação da sessão em WebM quando suportada pelo navegador.
+
+Observações técnicas:
+- BPM e tom são campos manuais; não se apresenta análise automática falsa.
+- A gravação depende do suporte do navegador a Web Audio e MediaRecorder.
+- A pré-escuta separada em fones não pode ser garantida sem uma saída de áudio dedicada configurada no sistema.
+- O armazenamento compartilhado Cloudflare R2, worker e arquivos de configuração originais foram mantidos.

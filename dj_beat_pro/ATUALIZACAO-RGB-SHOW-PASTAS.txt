@@ -1,0 +1,7 @@
+DJ BEAT PRO — RGB SHOW + MÚSICAS COMPARTILHADAS POR PASTAS
+
+RGB SHOW: brilho reforçado, halos multicoloridos, anéis de espectro e flashes sincronizados com transientes do áudio em cada deck.
+Biblioteca R2: posicionada imediatamente abaixo dos decks. Pastas podem ser enviadas pelo painel administrativo e navegadas no próprio programa.
+
+IMPORTANTE: publique o novo worker.js no Cloudflare Workers para aceitar o campo paths e armazenar os caminhos das pastas. Atualize também os arquivos do aplicativo na hospedagem.
+Os arquivos locais e os controles originais permanecem no pacote.

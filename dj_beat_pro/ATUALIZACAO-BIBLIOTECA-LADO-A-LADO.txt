@@ -1,0 +1,6 @@
+DJ BEAT PRO — BOTÃO DE MÚSICAS COMPARTILHADAS
+
+O botão original + ADICIONAR MÚSICAS foi mantido nos dois decks e continua abrindo arquivos locais.
+Ao lado dele foi adicionado ♫ MÚSICAS COMPARTILHADAS. Esse botão abre/fecha o painel da biblioteca R2 logo abaixo dos decks.
+Quando abrir, o painel mostra pastas e faixas da nuvem. O botão também solicita atualização da biblioteca.
+As configurações da API e o painel administrativo ficam recolhidos em CONFIGURAÇÃO DA NUVEM E PAINEL ADMINISTRATIVO, para reduzir a altura da página.

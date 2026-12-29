@@ -1,0 +1,10 @@
+DJ BEAT PRO — ATUALIZAÇÃO RGB MULTICOLOR + INICIAR
+
+RGB estilo caixa de som: arco-íris em movimento no aro do prato, bordas e label; a intensidade pulsa com a análise de frequência de cada deck.
+Os efeitos RGB dos Decks A e B podem ser ligados/desligados separadamente.
+
+INICIAR • CARREGAR PASTA: importa todas as faixas de uma pasta sem VS Code.
+O primeiro arquivo é carregado no Deck A e o segundo no Deck B se estiverem vazios.
+
+Windows: execute INICIAR-DJ-BEAT-PRO.bat com dois cliques.
+Observação: os navegadores podem solicitar permissão de áudio após clicar em Play.

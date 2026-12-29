@@ -1,0 +1,88 @@
+DJ BEAT PRO — Professional Mix Studio
+=====================================
+
+COMO ABRIR
+1. Extraia o arquivo ZIP.
+2. Abra a pasta dj_beat_pro.
+3. Dê dois cliques em index.html para abrir no Chrome ou Edge.
+
+RECURSOS
+- Dois decks independentes, mixer, EQ, pitch, crossfader e biblioteca local.
+- Visualizador master com leitura do áudio real dos decks.
+- Atalhos personalizáveis no painel "Atalhos do teclado".
+- A barra de espaço sempre inicia/pausa o deck ativo.
+- Atalho configurável para carregar a próxima faixa no deck inativo.
+- Atalhos para Play/Pause, Cue, Stop, próxima/anterior e até quatro vinhetas.
+- Painel eletrônico no Master Visualizer com texto personalizado.
+- Animações internas de fogo, show de luzes, fogos de artifício e laser.
+- Fundos preto eletrônico, palco, noite estrelada e neon.
+- Cor de texto personalizável; exibição e ocultação do texto.
+- Painel de atalhos e painel de texto podem ser recolhidos.
+
+TECLAS PADRÃO
+- Espaço: Play/Pause do deck ativo.
+- A / S: Play/Pause Deck A / Deck B.
+- D / F: Cue Deck A / Deck B.
+- G / H: Stop Deck A / Deck B.
+- J / K: Próxima faixa Deck A / Deck B.
+- U / I: Faixa anterior Deck A / Deck B.
+- L: Carregar próxima faixa no deck inativo.
+- 1 / 2: Selecionar Deck A / Deck B.
+- Q / W / E / R: Disparar as quatro primeiras vinhetas importadas.
+
+IMPORTANTE
+- Clique em "CONFIGURAR TECLAS", depois no atalho desejado e pressione uma tecla.
+- A barra de espaço é reservada e não pode ser atribuída a outra ação.
+- Os atalhos personalizados ficam salvos neste navegador.
+- O visualizador reage ao áudio depois que o navegador libera o áudio para o Web Audio.
+- Os arquivos são carregados localmente e não são enviados para servidor.
+- A biblioteca de músicas e vinhetas é temporária: importe novamente após fechar/atualizar a página.
+
+
+ATUALIZAÇÃO EXTRA — 18/12/2026
+PAINEL ELETRÔNICO:
+- Mais efeitos de fundo: strobo, equalizador, Matrix e refletores, além de fogo, show, fogos e laser.
+- Mais fundos: balada colorida e dourado VIP.
+- Animações para a entrada do texto: letreiro rolante, deslizar, zoom, saltar, piscar, pulsar, máquina de escrever e aparecer suave.
+- Digite o texto, escolha fundo, efeito, animação e cor; use EXIBIR TEXTO / OCULTAR TEXTO.
+
+VINHETAS PELOS NÚMEROS:
+- Importe as vinhetas na biblioteca.
+- Em "DISPARO RÁPIDO", escolha no menu qual arquivo será acionado por cada número de 1 a 9.
+- Pressione 1, 2, 3... 9 para disparar somente a vinheta vinculada àquele número.
+- As teclas numéricas ficam reservadas para vinhetas; não são usadas para atalhos dos decks.
+- Os cartões da biblioteca mostram as vinhetas, mas não as disparam diretamente.
+
+AUTO DJ:
+- Ative AUTO DJ individualmente no Deck A ou Deck B.
+- O deck começa a tocar (se ainda não estiver tocando) e passa para a próxima faixa da lista quando a música termina.
+- Para tocar a pasta toda, primeiro importe a pasta na Biblioteca de músicas e depois ligue AUTO DJ no deck desejado.
+- Desative AUTO DJ para parar a troca automática. O botão LOOP continua tendo prioridade e repete a faixa atual.
+
+
+AJUSTE DE VINHETAS E CRÉDITO DO DESENVOLVEDOR
+- Clique diretamente no botão numerado de 1 a 9 para abrir o seletor de arquivos do computador.
+- Escolha um arquivo de áudio; ele é adicionado à biblioteca de vinhetas e vinculado automaticamente àquela tecla.
+- Pressione a tecla numérica correspondente para disparar a vinheta.
+- O rodapé agora mostra "DESENVOLVIDO POR" e a logo Vagner Informática em tamanho pequeno.
+
+
+ATUALIZAÇÃO — RGB BEAT + INICIAR
+================================
+- RGB BEAT independente nos Decks A e B: anel multicolorido, aro, prato e capa com cores em ciclo arco-íris.
+- O brilho pulsa conforme a energia dos graves, médios e agudos detectados no áudio de cada deck.
+- Use RGB BEAT ON/OFF em cada deck para ligar ou desligar o efeito.
+- INICIAR • CARREGAR PASTA abre o seletor de pasta e importa de uma só vez todas as músicas encontradas.
+- Ao importar a pasta pelo botão INICIAR, a primeira faixa é carregada no Deck A e a segunda no Deck B (se estiverem vazios).
+- No Windows, dê dois cliques em INICIAR-DJ-BEAT-PRO.bat para abrir o aplicativo no navegador padrão.
+- O botão INICIAR importa a biblioteca local; não envia arquivos automaticamente para a nuvem.
+
+
+ATUALIZAÇÃO — RGB SHOW + PASTAS COMPARTILHADAS
+=============================================
+- RGB SHOW com anéis multicoloridos de brilho reforçado, halos externos e flashes acionados por transientes de áudio.
+- O efeito continua independente em cada deck e usa a análise de frequência de cada música.
+- Biblioteca Cloud R2 movida para logo abaixo dos decks, antes da biblioteca local, para reduzir a rolagem até as músicas compartilhadas.
+- Painel administrativo agora oferece ENVIAR MÚSICAS e ENVIAR PASTA.
+- Ao enviar uma pasta, o Worker mantém os nomes das pastas no caminho dos objetos R2; o navegador exibe pastas para navegar e carregar faixas nos decks.
+- ATENÇÃO: publique a versão nova de worker.js no Cloudflare Worker para habilitar o envio de pastas. Arquivos antigos no R2 continuam listados; itens antigos sem subpasta aparecem em TODAS AS MÚSICAS.
